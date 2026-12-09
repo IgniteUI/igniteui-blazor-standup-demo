@@ -8,7 +8,6 @@
 
 .chat {
     height: 100%;
-    max-height: 720px;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -38,6 +37,8 @@
 .tab-note {
     margin: 10px 0 0;
     font-size: 0.9rem;
+    line-height: normal;
+    letter-spacing: normal;
 }
 
 /* Same badge as the skill tags (app.css .component-tags igc-badge), in the secondary color for "not yet" */

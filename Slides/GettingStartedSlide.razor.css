@@ -37,6 +37,9 @@
 
 .step-body p {
     margin: 0;
+    /* Text of the step body (stepper content), not the theme's body-1 */
+    font: inherit;
+    letter-spacing: inherit;
 }
 
 .theme-preview {
@@ -71,11 +74,6 @@
     border-radius: 12px;
     border: 1px dashed var(--ig-success-500);
     background: rgb(78 184 98 / 0.08);
-}
-
-.shortcut.soon {
-    border-color: var(--brand-orange);
-    background: rgb(240 90 43 / 0.08);
 }
 
 .shortcut-head {

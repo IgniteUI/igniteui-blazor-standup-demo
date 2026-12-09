@@ -85,7 +85,6 @@
         }
 
         options.IsTyping = true;
-        StateHasChanged();
         await Task.Delay(900);
 
         var answer = answers.FirstOrDefault(a => a.Keys.Any(k => text.Contains(k, StringComparison.OrdinalIgnoreCase))).Answer
