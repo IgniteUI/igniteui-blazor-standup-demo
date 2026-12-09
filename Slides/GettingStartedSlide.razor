@@ -69,13 +69,14 @@
                             <pre class="code"><span class="k">/plugin marketplace add</span> dotnet/skills
 <span class="k">/plugin install</span> dotnet-blazor@dotnet-agent-skills</pre>
                         </div>
-                        <div class="shortcut soon">
+                        <div class="shortcut now">
                             <div class="shortcut-head">
-                                <IgbBadge Variant="StyleVariant.Warning">COMING SOON</IgbBadge>
+                                <IgbBadge Variant="StyleVariant.Success">AVAILABLE NOW</IgbBadge>
                                 <b>Steps 1–3 in one command</b>
-                                <span class="muted">dotnet scaffold · dotnet/Scaffolding#3823</span>
+                                <span class="muted"><a href="https://github.com/dotnet/Scaffolding" target="_blank" rel="noopener">dotnet/Scaffolding</a> · dotnet scaffold · blazor-igniteui</span>
                             </div>
-                            <pre class="code"><span class="k">dotnet scaffold aspnet</span> blazor-igniteui --project ./MyBlazorApp/MyBlazorApp.csproj</pre>
+                            <pre class="code"><span class="k">dotnet tool install -g</span> Microsoft.dotnet-scaffold
+<span class="k">dotnet scaffold aspnet</span> blazor-igniteui --project ./MyBlazorApp/MyBlazorApp.csproj</pre>
                         </div>
                     </div>
                 </IgbStep>

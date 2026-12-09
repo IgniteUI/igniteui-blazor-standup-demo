@@ -65,7 +65,7 @@ You are an expert in C#, Blazor, and scalable web application development. You w
 
 ## This project
 
-A slide deck for the Blazor Community Standup, built as a standalone Blazor WebAssembly app (.NET 10) on `IgniteUI.Blazor.Lite` + `IgniteUI.Blazor.GridLite` 1.0.
+A slide deck for the Blazor Community Standup, built as a standalone Blazor WebAssembly app (.NET 11) on `IgniteUI.Blazor.Lite` + `IgniteUI.Blazor.GridLite` 1.0.
 The "Going further" slides (`upgrade`, `grid`, `grid-family`, `perf-charts`, `dock-manager`) show the commercial product through `IgniteUI.Blazor.Trial` 26.2 (beta). From 26.2 it depends on `IgniteUI.Blazor.Lite` (1.0.1+), so here it is referenced next to Lite and Grid Lite on purpose; this is the one exception to the "don't mix packages" rule above.
 
 - Slide order, titles, icons and speaker notes live in `Deck/SlideRegistry.cs`. Each slide is a component in `Slides/`. Slides built on the commercial package set `Commercial: true`, which switches the deck bar chip.
@@ -95,4 +95,4 @@ Commercial (`IgniteUI.Blazor`) components:
 - Grid cells that only display use a client template (`BodyTemplateScript`, registered in `wwwroot/js/templates.js` through Lite's `api.js`, which the commercial package resolves `*Script` names through too). That includes a read-only Lite element such as `igc-rating` (preload its module in `Program.cs`; give it the slide's CSS scope attribute in the template). A Razor `BodyTemplate` calls into .NET for every rendered cell, which makes expanding groups and scrolling slow; keep it for cells that need Blazor logic.
 - Large chart data is generated in the browser and handed over by name with `DataSourceScript` (`wwwroot/js/chart-data.js`); live chart updates send only the change with `NotifyInsertItemAsync` / `NotifyRemoveItemAsync`.
 - `RowSelectionChanging`'s `NewSelection` holds the bound row items (e.g. the `Ticker` instances), not primary keys.
-- After changing an Ignite UI package version, clean `obj/` (or at least `obj/<config>/net10.0/webcil`) if the browser reports a `MissingMethodException`: an incremental build can keep a stale webcil copy when the new package's DLL has an older timestamp.
+- After changing an Ignite UI package version, clean `obj/` (or at least `obj/<config>/net11.0/webcil`) if the browser reports a `MissingMethodException`: an incremental build can keep a stale webcil copy when the new package's DLL has an older timestamp.

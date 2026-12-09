@@ -76,11 +76,6 @@
     background: rgb(78 184 98 / 0.08);
 }
 
-.shortcut.soon {
-    border-color: var(--brand-orange);
-    background: rgb(240 90 43 / 0.08);
-}
-
 .shortcut-head {
     display: flex;
     align-items: center;

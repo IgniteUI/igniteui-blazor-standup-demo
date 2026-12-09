@@ -12,6 +12,7 @@ public partial class Deck
     [Inject] private SlideRegistry Registry { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private IJSRuntime JS { get; set; } = default!;
+    [Inject] private ILogger<Deck> Logger { get; set; } = default!;
 
     private IgbNavDrawer drawer = default!;
     private IgbIcon iconHost = default!;
@@ -38,9 +39,16 @@ public partial class Deck
             return;
         }
 
-        module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/deck.js");
-        selfRef = DotNetObjectReference.Create(this);
-        await module.InvokeVoidAsync("init", selfRef);
+        try
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/deck.js");
+            selfRef = DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("init", selfRef);
+        }
+        catch (JSException ex)
+        {
+            Logger.LogError(ex, "Deck keyboard navigation and fullscreen could not be initialized.");
+        }
 
         await iconHost.EnsureReady();
         await Task.WhenAll(Icons.All.Select(icon => iconHost.RegisterIconFromTextAsync(icon.Name, icon.Svg, Icons.Collection)));
@@ -74,9 +82,19 @@ public partial class Deck
 
     private async Task ToggleFullscreen()
     {
-        if (module is not null)
+        if (module is null)
+        {
+            return;
+        }
+
+        try
         {
             await module.InvokeVoidAsync("toggleFullscreen");
+        }
+        catch (JSException ex)
+        {
+            // The browser can refuse fullscreen (e.g. permissions policy in an iframe).
+            Logger.LogWarning(ex, "Toggling fullscreen failed.");
         }
     }
 
